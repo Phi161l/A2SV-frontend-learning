@@ -31,7 +31,7 @@ export const useForm = (callback: () => void) => {
     setValues({
       ...values,
       [name]: value,
-    });
+    }); 
   };
 
   // Validate form fields
