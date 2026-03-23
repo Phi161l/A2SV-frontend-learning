@@ -5,13 +5,26 @@ import type { Job } from "../types/job";
 
 const Dashboard = () => {
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-[#F8FAFC] px-6 py-8">
+      
+      {/* Top Bar */}
+      <div className="max-w-3xl mx-auto flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Opportunities</h1>
+          <p className="text-sm text-gray-500 mt-1">
+            Showing 73 results
+          </p>
+        </div>
 
-      <h1 className="text-3xl font-bold mb-6">Job Listings</h1>
+        <div className="text-sm text-gray-600">
+          Sort by: <span className="font-medium text-gray-800">Most relevant</span>
+        </div>
+      </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Job List */}
+      <div className="max-w-3xl mx-auto space-y-6">
         {jobs.map((job: Job) => (
-          <JobCard key={job.id} job={job} /> 
+          <JobCard key={job.id} job={job} />
         ))}
       </div>
 
@@ -20,3 +33,5 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
+
