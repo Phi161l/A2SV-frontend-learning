@@ -33,7 +33,7 @@ const JobDetails = () => {
     const loadJob = async () => {
       try {
         const data = await fetchJobById(id);
-        setJob(data);
+        setJob(data.data);
       } catch (err) {
         console.error(err);
       } finally {
