@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom";
-import jobs from "../data/jobs";
+import { useEffect, useState } from "react";
+import { fetchJobById } from "../api/jobsApi";
+import type { Job } from "../types/job";
 import {
   CalendarDays,
   Flame,
@@ -21,131 +23,79 @@ const Item = ({ icon: Icon, label, value }: any) => (
 
 const JobDetails = () => {
   const { id } = useParams();
-  const job = jobs.find((j) => j.id === Number(id));
 
+  const [job, setJob] = useState<Job | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!id) return;
+
+    const loadJob = async () => {
+      try {
+        const data = await fetchJobById(id);
+        setJob(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadJob();
+  }, [id]);
+
+  if (loading) return <div className="p-10">Loading...</div>;
   if (!job) return <div className="p-10">Job not found</div>;
 
   return (
     <div className="bg-[#F8FAFC] min-h-screen px-6 py-12">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
-        
+
         {/* LEFT */}
         <div className="md:col-span-2 space-y-12">
-          
-          {/* Description */}
+
           <section>
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Description
-            </h2>
-            <p className="text-gray-500 leading-relaxed text-[15px]">
-              {job.description}
-            </p>
+            <h2 className="text-2xl font-semibold mb-4">Description</h2>
+            <p>{job.description}</p>
           </section>
 
-          {/* Responsibilities */}
           <section>
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Responsibilities
-            </h2>
-            <ul className="space-y-3">
+            <h2 className="text-2xl font-semibold mb-4">Responsibilities</h2>
+            <ul>
               {job.responsibilities?.map((item, i) => (
-                <li key={i} className="flex items-start gap-3 text-gray-600 text-[15px]">
-                  <span className="mt-1 w-5 h-5 flex items-center justify-center rounded-full border border-green-400 text-green-500 text-xs">
-                    ✓
-                  </span>
-                  {item}
-                </li>
+                <li key={i}>{item}</li>
               ))}
             </ul>
           </section>
 
-          {/* Ideal Candidate */}
           <section>
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              Ideal Candidate we want
-            </h2>
-            <ul className="space-y-3 text-gray-600 text-[15px]">
+            <h2 className="text-2xl font-semibold mb-4">Ideal Candidate</h2>
+            <ul>
               {job.requirements?.map((item, i) => (
-                <li key={i} className="flex gap-2">
-                  <span>•</span>
-                  <span>{item}</span>
-                </li>
+                <li key={i}>{item}</li>
               ))}
             </ul>
           </section>
 
-          {/* When & Where */}
           <section>
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">
-              When & Where
-            </h2>
-            <div className="flex items-start gap-3 text-gray-600 text-[15px]">
-              <div className="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100">
-                <MapPin size={18} />
-              </div>
-              <p>{job.whenWhere}</p>
-            </div>
+            <h2 className="text-2xl font-semibold mb-4">When & Where</h2>
+            <p>{job.whenWhere}</p>
           </section>
         </div>
 
-        {/* RIGHT SIDEBAR */}
+        {/* RIGHT */}
         <div className="space-y-6">
-          
-          {/* About */}
-          <div className="bg-white p-6 rounded-2xl border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-900 mb-5">
-              About
-            </h3>
+          <div className="bg-white p-6 rounded-2xl">
+            <h3>About</h3>
 
-            <div className="space-y-5">
-              <Item icon={CalendarDays} label="Posted On" value={job.posted} />
-              <Item icon={Flame} label="Deadline" value={job.deadline} />
-              <Item icon={MapPin} label="Location" value={job.location} />
-              <Item icon={Calendar} label="Start Date" value={job.startDate} />
-              <Item icon={Calendar} label="End Date" value={job.endDate} />
-            </div>
+            <Item icon={CalendarDays} label="Posted" value={job.posted} />
+            <Item icon={Flame} label="Deadline" value={job.deadline} />
+            <Item icon={MapPin} label="Location" value={job.location} />
+            <Item icon={Calendar} label="Start" value={job.startDate} />
+            <Item icon={Calendar} label="End" value={job.endDate} />
           </div>
-
-          {/* Categories */}
-          <div className="bg-white p-6 rounded-2xl border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Categories
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {job.categories?.map((cat, i) => (
-                <span
-                  key={i}
-                  className={`px-3 py-1 text-xs rounded-full font-medium
-                    ${
-                      cat === "Marketing"
-                        ? "bg-orange-100 text-orange-500"
-                        : "bg-green-100 text-green-500"
-                    }`}
-                >
-                  {cat}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Skills */}
-          <div className="bg-white p-6 rounded-2xl border border-gray-100">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Required Skills
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {job.skills?.map((skill, i) => (
-                <span
-                  key={i}
-                  className="px-3 py-1 text-xs rounded-md bg-indigo-50 text-indigo-600 font-medium"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-
         </div>
+
       </div>
     </div>
   );

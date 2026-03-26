@@ -16,7 +16,7 @@ const JobCard = ({ job }: Props) => {
       {/* Header */}
       <div className="flex items-start gap-4">
         <img
-          src={job.avatar}
+          src={job.logoUrl || "https://via.placeholder.com/48"} // fallback if logo missing
           alt="logo"
           className="w-12 h-12 rounded-full object-cover"
         />
@@ -25,7 +25,7 @@ const JobCard = ({ job }: Props) => {
           <h2 className="text-base font-semibold text-gray-800">{job.title}</h2>
 
           <p className="text-sm text-gray-500 mt-1">
-            {job.company} • {job.location}
+            {job.orgName} • {Array.isArray(job.location) ? job.location.join(", ") : job.location}
           </p>
         </div>
       </div>
@@ -37,19 +37,33 @@ const JobCard = ({ job }: Props) => {
 
       {/* Tags */}
       <div className="flex gap-2 mt-5 flex-wrap">
+        {/* OpType */}
         <span className="px-3 py-1 text-xs rounded-full bg-green-100 text-green-600 font-medium">
-          In Person
+          {job.opType === "virtual" ? "Virtual" : "In Person"}
         </span>
 
-        <span className="px-3 py-1 text-xs rounded-full border border-orange-300 text-orange-500 font-medium">
-          Education
-        </span>
+        {/* Categories */}
+        {job.categories?.map((cat: string) => (
+          <span
+            key={cat}
+            className="px-3 py-1 text-xs rounded-full border border-orange-300 text-orange-500 font-medium"
+          >
+            {cat}
+          </span>
+        ))}
 
-        <span className="px-3 py-1 text-xs rounded-full border border-indigo-300 text-indigo-500 font-medium">
-          IT
-        </span>
+        {/* Skills */}
+        {job.requiredSkills?.map((skill: string) => (
+          <span
+            key={skill}
+            className="px-3 py-1 text-xs rounded-full border border-indigo-300 text-indigo-500 font-medium"
+          >
+            {skill}
+          </span>
+        ))}
       </div>
     </div>
   );
 };
+
 export default JobCard;
