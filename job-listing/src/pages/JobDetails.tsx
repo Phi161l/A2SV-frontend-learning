@@ -2,12 +2,7 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { fetchJobById } from "../api/jobsApi";
 import type { Job } from "../types/job";
-import {
-  CalendarDays,
-  Flame,
-  MapPin,
-  Calendar,
-} from "lucide-react";
+import { CalendarDays, Flame, MapPin, Calendar } from "lucide-react";
 
 const Item = ({ icon: Icon, label, value }: any) => (
   <div className="flex items-start gap-3">
@@ -32,8 +27,8 @@ const JobDetails = () => {
 
     const loadJob = async () => {
       try {
-        const data = await fetchJobById(id);
-        setJob(data.data);
+        const res = await fetchJobById(id);
+        setJob(res.data); // ✅ correct
       } catch (err) {
         console.error(err);
       } finally {
@@ -50,52 +45,81 @@ const JobDetails = () => {
   return (
     <div className="bg-[#F8FAFC] min-h-screen px-6 py-12">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
-
         {/* LEFT */}
         <div className="md:col-span-2 space-y-12">
-
+          {/* Description */}
           <section>
             <h2 className="text-2xl font-semibold mb-4">Description</h2>
             <p>{job.description}</p>
           </section>
 
+          {/* Responsibilities */}
           <section>
             <h2 className="text-2xl font-semibold mb-4">Responsibilities</h2>
             <ul>
-              {job.responsibilities?.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
+              {job.responsibilities
+                ?.split("\n") // ✅ FIX
+                .map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
             </ul>
           </section>
 
+          {/* Requirements */}
           <section>
             <h2 className="text-2xl font-semibold mb-4">Ideal Candidate</h2>
             <ul>
-              {job.requirements?.map((item, i) => (
-                <li key={i}>{item}</li>
-              ))}
+              {job.requirements
+                ?.split("\n") // ✅ FIX
+                .map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
             </ul>
           </section>
 
+          {/* When & Where */}
           <section>
             <h2 className="text-2xl font-semibold mb-4">When & Where</h2>
-            <p>{job.whenWhere}</p>
+            <p>{job.whenAndWhere}</p> {/* ✅ FIX */}
           </section>
         </div>
 
         {/* RIGHT */}
         <div className="space-y-6">
+          {/* About */}
           <div className="bg-white p-6 rounded-2xl">
-            <h3>About</h3>
-
-            <Item icon={CalendarDays} label="Posted" value={job.posted} />
+            <h3 className="text-lg font-semibold mb-4">About</h3>
+            <Item
+              icon={CalendarDays}
+              label="Posted"
+              value={job.datePosted}
+            />{" "}
+            {/* ✅ */}
             <Item icon={Flame} label="Deadline" value={job.deadline} />
-            <Item icon={MapPin} label="Location" value={job.location} />
+            <Item
+              icon={MapPin}
+              label="Location"
+              value={job.location?.join(", ")} // ✅ FIX
+            />
             <Item icon={Calendar} label="Start" value={job.startDate} />
             <Item icon={Calendar} label="End" value={job.endDate} />
           </div>
-        </div>
 
+          {/* Skills */}
+          <div className="bg-white p-6 rounded-2xl">
+            <h3 className="text-lg font-semibold mb-4">Required Skills</h3>
+            <div className="flex flex-wrap gap-2">
+              {job.requiredSkills?.map((skill, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1 text-xs rounded-md bg-indigo-50 text-indigo-600 font-medium"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
