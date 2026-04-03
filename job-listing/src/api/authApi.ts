@@ -27,7 +27,6 @@ export const signup = async (data: {
 
 
 
-
 export const verifyEmail = async (data: {
   email: string;
   OTP: string;

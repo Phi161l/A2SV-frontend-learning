@@ -22,7 +22,6 @@ const SignUp = () => {
     setLoading(true);
     setError("");
 
-    // simple validation (important for grading)
     if (form.password !== form.confirmPassword) {
       setError("Passwords do not match");
       setLoading(false);
@@ -31,10 +30,6 @@ const SignUp = () => {
 
     try {
       const res = await signup(form);
-
-      console.log("Signup success:", res);
-
-      // 👉 go to OTP page
       navigate("/verify", { state: { email: form.email } });
     } catch (err: any) {
       setError(err.message);
@@ -44,66 +39,131 @@ const SignUp = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold mb-6 text-center">Create Account</h2>
+    <div className="min-h-screen flex items-center justify-center bg-[#F5F6FA] px-4">
+      <div className="w-full max-w-md">
 
-        <div className="space-y-4">
-          <input
-            name="name"
-            placeholder="Full Name"
-            value={form.name}
-            onChange={handleChange}
-            className="w-full p-3 border rounded-lg"
+        {/* Title */}
+        <h1 className="text-4xl font-extrabold text-center text-[#1F2A44] mb-8">
+          Sign Up Today!
+        </h1>
+
+        {/* Google Button */}
+        <button className="w-full flex items-center justify-center gap-3 border border-[#D6DAE1] rounded-xl py-3 text-[#3B3F99] font-semibold bg-white hover:bg-gray-50 transition">
+          <img
+            src="https://www.svgrepo.com/show/475656/google-color.svg"
+            alt="google"
+            className="w-5 h-5"
           />
+          Sign Up with Google
+        </button>
 
-          <input
-            type="email"
-            name="email"
-            placeholder="Email Address"
-            value={form.email}
-            onChange={handleChange}
-            className="w-full p-3 border rounded-lg"
-          />
+        {/* Divider */}
+        <div className="flex items-center my-6">
+          <div className="flex-1 h-px bg-[#E2E5EC]" />
+          <span className="px-3 text-sm text-gray-400">
+            Or Sign Up with Email
+          </span>
+          <div className="flex-1 h-px bg-[#E2E5EC]" />
+        </div>
 
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={handleChange}
-            className="w-full p-3 border rounded-lg"
-          />
+        {/* Form */}
+        <div className="space-y-5">
 
-          <input
-            type="password"
-            name="confirmPassword"
-            placeholder="Confirm Password"
-            value={form.confirmPassword}
-            onChange={handleChange}
-            className="w-full p-3 border rounded-lg"
-          />
+          {/* Full Name */}
+          <div>
+            <label className="block text-sm font-semibold text-[#2E3A59] mb-1">
+              Full Name
+            </label>
+            <input
+              name="name"
+              placeholder="Enter your full name"
+              value={form.name}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-xl border border-[#D6DAE1] focus:outline-none focus:ring-2 focus:ring-[#3B3F99]/30"
+            />
+          </div>
 
+          {/* Email */}
+          <div>
+            <label className="block text-sm font-semibold text-[#2E3A59] mb-1">
+              Email Address
+            </label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter email address"
+              value={form.email}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-xl border border-[#D6DAE1] focus:outline-none focus:ring-2 focus:ring-[#3B3F99]/30"
+            />
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="block text-sm font-semibold text-[#2E3A59] mb-1">
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter password"
+              value={form.password}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-xl border border-[#D6DAE1] focus:outline-none focus:ring-2 focus:ring-[#3B3F99]/30"
+            />
+          </div>
+
+          {/* Confirm Password */}
+          <div>
+            <label className="block text-sm font-semibold text-[#2E3A59] mb-1">
+              Confirm Password
+            </label>
+            <input
+              type="password"
+              name="confirmPassword"
+              placeholder="Enter password"
+              value={form.confirmPassword}
+              onChange={handleChange}
+              className="w-full px-4 py-3 rounded-xl border border-[#D6DAE1] focus:outline-none focus:ring-2 focus:ring-[#3B3F99]/30"
+            />
+          </div>
+
+          {/* Role (hidden visually but kept) */}
           <select
             name="role"
             value={form.role}
             onChange={(e) => setForm({ ...form, role: e.target.value })}
-            className="w-full p-3 border rounded-lg"
+            className="hidden"
           >
             <option value="user">User</option>
             <option value="admin">Admin</option>
           </select>
 
           {error && <p className="text-red-500 text-sm">{error}</p>}
-          
+
+          {/* Continue Button */}
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 disabled:opacity-50"
+            className="w-full bg-[#3B3F99] text-white py-3 rounded-full font-semibold text-lg hover:opacity-90 transition disabled:opacity-50"
           >
-            {loading ? "Signing up..." : "Sign Up"}
+            {loading ? "Signing up..." : "Continue"}
           </button>
         </div>
+
+        {/* Footer */}
+        <p className="text-center text-sm text-gray-500 mt-6">
+          Already have an account?{" "}
+          <span className="text-[#3B3F99] font-semibold cursor-pointer">
+            Login
+          </span>
+        </p>
+
+        <p className="text-center text-xs text-gray-400 mt-4 leading-relaxed">
+          By clicking 'Continue', you acknowledge that you have read and accepted our{" "}
+          <span className="text-[#3B3F99]">Terms of Service</span> and{" "}
+          <span className="text-[#3B3F99]">Privacy Policy</span>.
+        </p>
       </div>
     </div>
   );
